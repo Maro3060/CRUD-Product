@@ -1,17 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CRUD</title>
-    <link rel="stylesheet" href="css/all.min.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- start navbar -->
+    <nav class="navbar p-3">
+      <div class="container d-flex justify-content-between">
+        <a class="navbar-brand" href="#"> Product List </a>
+        <button
+          type="button"
+          class="btn btn-primary rounded-4 p-2 px-3"
+          data-bs-toggle="modal"
+          data-bs-target="#staticBackdrop"
+        >
+          <i class="fa-solid fa-plus"></i>
+          Add Product
+        </button>
+      </div>
+    </nav>
+    <!-- end navbar -->
+
+    <main class="pt-4">
+      <div class="container">
+        <div class="row d-flex justify-content-between">
+          <div class="col-12 col-md-8">
+            <h2>All Products</h2>
+            <p>Manage and organize your 1 products</p>
+            <div class="search-filter d-flex align-items-center mb-3">
+              <div class="search-container w-100 me-2">
+                <div class="search-icon">
+                  <i class="fas fa-magnifying-glass"></i>
+                </div>
+                <input
+                  id="searchInput"
+                  type="text"
+                  class="form-control search-input ps-5"
+                  placeholder="Search by name, phone, or email..."
+                  oninput="ProductSearch()"
+                />
+              </div>
+              <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div
+              class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
+            >
+              <div class="category-title d-flex align-items-center gap-2">
+                <div class="category-icon rounded-3 px-2 py-1">
+                  <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <h2 class="fs-5">All Products</h2>
+              </div>
+              <div class="categoty-count">1</div>
+            </div>
+            <div
+              class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
+            >
+              <div class="category-title d-flex align-items-center gap-2">
+                <div class="category-icon rounded-3 px-2 py-1">
+                  <i class="fa-solid fa-laptop"></i>
+                </div>
+                <h2 class="fs-5">Laptop</h2>
+              </div>
+              <div class="categoty-count">1</div>
+            </div>
+            <div
+              class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
+            >
+              <div class="category-title d-flex align-items-center gap-2">
+                <div class="category-icon rounded-3 px-2 py-1">
+                  <i class="fa-solid fa-tv"></i>
+                </div>
+                <h2 class="fs-5">TV & Radios</h2>
+              </div>
+              <div class="categoty-count">1</div>
+            </div>
+            <div
+              class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
+            >
+              <div class="category-title d-flex align-items-center gap-2">
+                <div class="category-icon rounded-3 px-2 py-1">
+                  <i class="fa-solid fa-headphones"></i>
+                </div>
+                <h2 class="fs-5">Headphones</h2>
+              </div>
+              <div class="categoty-count">1</div>
+            </div>
+            <div
+              class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
+            >
+              <div class="category-title d-flex align-items-center gap-2">
+                <div class="category-icon rounded-3 px-2 py-1">
+                  <i class="fa-solid fa-mobile-screen"></i>
+                </div>
+                <h2 class="fs-5">Smart Phones</h2>
+              </div>
+              <div class="categoty-count">1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="staticBackdrop"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+      tabindex="-1"
+      aria-labelledby="staticBackdropLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">
+              Add Product
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-floating mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="floatingInput"
+                placeholder="Product Name"
+              />
+              <label for="floatingInput">Product Name</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="floatingPassword"
+                placeholder="price"
+              />
+              <label for="floatingPassword">Product Price</label>
+            </div>
+            <div class="select mb-3">
+              <select
+                id="floatingSelect"
+                class="form-select p-3"
+                aria-label="Default select example"
+              >
+                <option selected>Select Category</option>
+                <option value="TV">TV & video</option>
+                <option value="laptops">laptops</option>
+                <option value="headphones">headphones</option>
+                <option value="Smartphones">Smartphones</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="formFileLg" class="form-label">Product Image</label>
+              <input
+                class="form-control form-control-lg"
+                id="formFileLg"
+                type="file"
+              />
+            </div>
+            <div class="form-floating">
+              <textarea
+                class="form-control"
+                placeholder="Description"
+                id="floatingTextarea2"
+                style="height: 100px; resize: none"
+              ></textarea>
+              <label for="floatingTextarea2">Product Description</label>
+            </div>
+          </div>
+          <div class="p-3 d-flex">
+            <button
+              type="button"
+              class="btn btn-secondary w-50 me-2"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-primary w-50">
+              <i class="fa-solid fa-check"></i>
+              Add Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="js/all.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/index.js"></script>
-</body>
+  </body>
 </html>
