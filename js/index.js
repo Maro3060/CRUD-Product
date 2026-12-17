@@ -33,7 +33,7 @@ function rester() {
                   </div>
                   <div class="msg-title text-center">
                     No Products found<br />
-                    <span>Click "Add Contact" to get started</span>
+                    <span>Click "+ Add Product" to get started</span>
                   </div>
                 </div>
               </div>
@@ -96,8 +96,8 @@ function displayProducts(list) {
                               ${list[i].category}
                             </span>
                             <div class="actions">
-                              <button class="btn btn-danger"><i class="fa-solid fa-trash"></i></button>
-                              <button class="btn btn-primary"><i class="fa-solid fa-pen"></i></button>
+                              <button class="btn btn-danger" onclick="deleteProduct(${i})"><i class="fa-solid fa-trash"></i></button>
+                              <button class="btn btn-primary" onclick="editProduct(${i})"><i class="fa-solid fa-pen"></i></button>
                             </div>
                           </div>
                         </div>
@@ -109,4 +109,14 @@ function displayProducts(list) {
     }
 
     document.getElementById("productsArea").innerHTML = blackBox;
+}
+
+function deleteProduct(idx) {
+  productList.splice(idx, 1);
+  localStorage.setItem("products", JSON.stringify(productList));
+  displayProducts(productList);
+  
+  console.log(productList.length);
+  if(productList.length <= 0)
+    rester()
 }
