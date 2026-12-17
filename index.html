@@ -17,7 +17,7 @@
           type="button"
           class="btn btn-primary rounded-4 p-2 px-3"
           data-bs-toggle="modal"
-          data-bs-target="#staticBackdrop"
+          data-bs-target="#productModal"
         >
           <i class="fa-solid fa-plus"></i>
           Add Product
@@ -42,7 +42,7 @@
                   type="text"
                   class="form-control search-input ps-5"
                   placeholder="Search by name, phone, or email..."
-                  oninput="ProductSearch()"
+                  
                 />
               </div>
               <button class="btn btn-primary">
@@ -51,7 +51,7 @@
             </div>
             <div class="products-area row">
               <!-- produt card -->
-              <div class="col-12 col-md-6">
+              <!-- <div class="col-12 col-md-6">
                   <div class="card mb-3 product-card" style="max-width: 540px">
                     <div class="row g-0">
                       <div class="col-md-4">
@@ -82,7 +82,7 @@
                       </div>
                     </div>
                   </div>
-                </div>
+                </div> -->
               
               <!-- there is no product msg -->
               <!-- <div class="col-12 col-md-12">
@@ -166,7 +166,7 @@
     <!-- add product Modal start -->
     <div
       class="modal fade"
-      id="staticBackdrop"
+      id="productModal"
       data-bs-backdrop="static"
       data-bs-keyboard="false"
       tabindex="-1"
@@ -191,23 +191,23 @@
               <input
                 type="text"
                 class="form-control"
-                id="floatingInput"
+                id="nameInput"
                 placeholder="Product Name"
               />
-              <label for="floatingInput">Product Name</label>
+              <label for="nameInput">Product Name</label>
             </div>
             <div class="form-floating mb-3">
               <input
                 type="text"
                 class="form-control"
-                id="floatingPassword"
+                id="priceInput"
                 placeholder="price"
               />
-              <label for="floatingPassword">Product Price</label>
+              <label for="priceInput">Product Price</label>
             </div>
             <div class="select mb-3">
               <select
-                id="floatingSelect"
+                id="ctaegorySelect"
                 class="form-select p-3"
                 aria-label="Default select example"
               >
@@ -219,10 +219,10 @@
               </select>
             </div>
             <div class="mb-3">
-              <label for="formFileLg" class="form-label">Product Image</label>
+              <label for="imgInput" class="form-label">Product Image</label>
               <input
                 class="form-control form-control-lg"
-                id="formFileLg"
+                id="imgInput"
                 type="file"
               />
             </div>
@@ -230,10 +230,10 @@
               <textarea
                 class="form-control"
                 placeholder="Description"
-                id="floatingTextarea2"
+                id="descInput"
                 style="height: 100px; resize: none"
               ></textarea>
-              <label for="floatingTextarea2">Product Description</label>
+              <label for="descInput">Product Description</label>
             </div>
           </div>
           <div class="p-3 d-flex">
@@ -241,10 +241,11 @@
               type="button"
               class="btn btn-secondary w-50 me-2"
               data-bs-dismiss="modal"
+              id="cancelModal"
             >
               Cancel
             </button>
-            <button type="button" class="btn btn-primary w-50">
+            <button type="button" class="btn btn-primary w-50" id="addProduct" onclick="addProduct()">
               <i class="fa-solid fa-check"></i>
               Add Product
             </button>
