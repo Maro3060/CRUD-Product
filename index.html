@@ -29,7 +29,7 @@
     <main class="pt-4">
       <div class="container">
         <div class="row d-flex justify-content-between">
-          <div class="col-12 col-md-8">
+          <div class="action-side col-12 col-md-8">
             <h2>All Products</h2>
             <p>Manage and organize your 1 products</p>
             <div class="search-filter d-flex align-items-center mb-3">
@@ -45,15 +45,67 @@
                   oninput="ProductSearch()"
                 />
               </div>
-              <button class="btn btn-primary"><i class="fa-solid fa-filter"></i></button>
+              <button class="btn btn-primary">
+                <i class="fa-solid fa-filter"></i>
+              </button>
+            </div>
+            <div class="products-area row">
+              <!-- produt card -->
+              <!-- <div class="col-12 col-md-6">
+                  <div class="card mb-3" style="max-width: 540px">
+                    <div class="row g-0">
+                      <div class="col-md-4">
+                        <img
+                          src="images/Iphone.jpg"
+                          class="img-fluid rounded-start"
+                          alt="Product image"
+                        />
+                      </div>
+                      <div class="col-md-8">
+                        <div class="card-body">
+                          <h5 class="card-title">Product name</h5>
+                          <p class="card-text">
+                            This is a wider card with supporting text below as a
+                            natural lead-in to additional content. This content
+                            is a little bit longer.
+                          </p>
+                          <div class="footer d-flex justify-content-between align-items-center">
+                            <span class="category-padge p-1 rounded-2">
+                              Category
+                            </span>
+                            <div class="actions">
+                              <button class="btn btn-danger"><i class="fa-solid fa-trash"></i></button>
+                              <button class="btn btn-primary"><i class="fa-solid fa-pen"></i></button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+              <div class="col-12 col-md-12">
+                <div class="empty-msg w-25 m-auto pt-5">
+                  <div class="emty-photo">
+                    <img
+                      src="images/empty-box.png"
+                      alt="emty-photo"
+                      class="img-fluid"
+                    />
+                  </div>
+                  <div class="msg-title text-center">
+                    No Products found<br />
+                    <span>Click "Add Contact" to get started</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-12 col-md-4">
+          <div class="ctaegories col-12 col-md-4">
             <div
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
             >
               <div class="category-title d-flex align-items-center gap-2">
-                <div class="category-icon rounded-3 px-2 py-1">
+                <div class="category-icon all rounded-3 px-2 py-1">
                   <i class="fa-solid fa-boxes-stacked"></i>
                 </div>
                 <h2 class="fs-5">All Products</h2>
@@ -75,7 +127,7 @@
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
             >
               <div class="category-title d-flex align-items-center gap-2">
-                <div class="category-icon rounded-3 px-2 py-1">
+                <div class="category-icon tv rounded-3 px-2 py-1">
                   <i class="fa-solid fa-tv"></i>
                 </div>
                 <h2 class="fs-5">TV & Radios</h2>
@@ -86,7 +138,7 @@
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
             >
               <div class="category-title d-flex align-items-center gap-2">
-                <div class="category-icon rounded-3 px-2 py-1">
+                <div class="category-icon headphones rounded-3 px-2 py-1">
                   <i class="fa-solid fa-headphones"></i>
                 </div>
                 <h2 class="fs-5">Headphones</h2>
@@ -109,7 +161,7 @@
       </div>
     </main>
 
-    <!-- Modal -->
+    <!-- add product Modal start -->
     <div
       class="modal fade"
       id="staticBackdrop"
@@ -198,6 +250,7 @@
         </div>
       </div>
     </div>
+    <!-- add product Modal end -->
 
     <script src="js/all.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
