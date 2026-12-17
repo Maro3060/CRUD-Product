@@ -5,7 +5,8 @@ var productPrice = document.getElementById("priceInput");
 var productCategory = document.getElementById("ctaegorySelect");
 var productImg = document.getElementById("imgInput");
 var productDesc = document.getElementById("descInput");
-var addBtn = document.getElementById("addProduct")
+var addBtn = document.getElementById("addProductBtn")
+var editBtn = document.getElementById("editProductBtn")
 var cnacelBtn = document.getElementById("cancelModal");
 var productList = [];
 
@@ -60,6 +61,11 @@ function addProduct() {
 
 function cancel() {
   clearInputs();
+
+  if(addBtn.classList.contains('d-none')) {
+    addBtn.classList.remove("d-none");
+    editBtn.classList.add("d-none");
+  }
 }
 
 function clearInputs() {
@@ -119,4 +125,38 @@ function deleteProduct(idx) {
   console.log(productList.length);
   if(productList.length <= 0)
     rester()
+}
+
+var updatedIdx;
+
+function editProduct(idx) {
+  updatedIdx = idx;
+
+  productName.value = productList[idx].name;
+  productPrice.value = productList[idx].price;
+  productImg.value = "";
+  productCategory.value = productList[idx].category;
+  productDesc.value = productList[idx].desc;
+
+  productModal.show();
+  
+  addBtn.classList.add("d-none");
+  editBtn.classList.remove("d-none");
+}
+
+function updateProduct() {
+  productList[updatedIdx].name = productName.value;
+  productList[updatedIdx].price = productPrice.value;
+  productList[updatedIdx].img = `images/${productImg.files[0].name}`;
+  productList[updatedIdx].category = productCategory.value;
+  productList[updatedIdx].desc = productDesc.value;
+  
+  localStorage.setItem("products", JSON.stringify(productList));
+
+  productModal.hide();
+
+  displayProducts(productList);
+
+  addBtn.classList.remove("d-none");
+  editBtn.classList.add("d-none");
 }

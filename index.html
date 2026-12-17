@@ -182,6 +182,7 @@
               class="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              onclick="cancel()"
             ></button>
           </div>
           <div class="modal-body">
@@ -244,9 +245,13 @@
             >
               Cancel
             </button>
-            <button type="button" class="btn btn-primary w-50" id="addProduct" onclick="addProduct()">
+            <button type="button" class="btn btn-primary w-50" id="addProductBtn" onclick="addProduct()">
               <i class="fa-solid fa-check"></i>
               Add Product
+            </button>
+            <button type="button" class="btn btn-warning w-50 d-none" id="editProductBtn" onclick="updateProduct()">
+              <i class="fa-solid fa-pen-to-square"></i>
+              Edit Product
             </button>
           </div>
         </div>
