@@ -9,6 +9,37 @@ var addBtn = document.getElementById("addProduct")
 var cnacelBtn = document.getElementById("cancelModal");
 var productList = [];
 
+(function defaultDisplay() {
+  productList = JSON.parse(localStorage.getItem("products")) || [];
+
+  if(productList.length > 0) {
+    productList = JSON.parse(localStorage.getItem("products"));
+    displayProducts(productList);
+  } else {
+    rester();
+  }
+})();
+
+function rester() {
+  document.getElementById("productsArea").innerHTML = `
+  <div class="col-12 col-md-12">
+                <div class="empty-msg w-25 m-auto pt-5">
+                  <div class="emty-photo">
+                    <img
+                      src="images/empty-box.png"
+                      alt="emty-photo"
+                      class="img-fluid"
+                    />
+                  </div>
+                  <div class="msg-title text-center">
+                    No Products found<br />
+                    <span>Click "Add Contact" to get started</span>
+                  </div>
+                </div>
+              </div>
+  `
+}
+
 function addProduct() {
     var product = {
         name: productName.value,
@@ -20,6 +51,62 @@ function addProduct() {
 
     productList.push(product);
     localStorage.setItem("products", JSON.stringify(productList));
+
     productModal.hide();
+    clearInputs();
+
+    displayProducts(productList);
 }
 
+function cancel() {
+  clearInputs();
+}
+
+function clearInputs() {
+  productName.value = "";
+  productPrice.value = "";
+  productCategory.value = ""
+  productImg.value = "";
+  productDesc.value ="";
+}
+
+function displayProducts(list) {
+    var blackBox = "";
+
+    for(var i = 0; i < list.length; i++) {
+        blackBox += `
+        <div class="col-12 col-md-6">
+                  <div class="card mb-3 product-card" style="max-width: 540px">
+                    <div class="row g-0">
+                      <div class="col-md-4">
+                        <img
+                          src="${list[i].img}"
+                          class="img-fluid rounded-start h-100"
+                          alt="${list[i].name}"
+                        />
+                      </div>
+                      <div class="col-md-8">
+                        <div class="card-body h-100 d-flex flex-column justify-content-between">
+                          <h5 class="card-title">${list[i].name}</h5>
+                          <p class="card-text">
+                            ${list[i].desc}
+                          </p>
+                          <div class="footer d-flex justify-content-between align-items-center">
+                            <span class="category-padge p-1 rounded-2">
+                              ${list[i].category}
+                            </span>
+                            <div class="actions">
+                              <button class="btn btn-danger"><i class="fa-solid fa-trash"></i></button>
+                              <button class="btn btn-primary"><i class="fa-solid fa-pen"></i></button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+        `
+    }
+
+    document.getElementById("productsArea").innerHTML = blackBox;
+}
