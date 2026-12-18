@@ -147,10 +147,13 @@ function editProduct(idx) {
 function updateProduct() {
   productList[updatedIdx].name = productName.value;
   productList[updatedIdx].price = productPrice.value;
-  productList[updatedIdx].img = `images/${productImg.files[0].name}`;
   productList[updatedIdx].category = productCategory.value;
   productList[updatedIdx].desc = productDesc.value;
-  
+
+  if(productImg.files.length > 0) {
+    productList[updatedIdx].img = `images/${productImg.files[0].name}`;
+  }
+
   localStorage.setItem("products", JSON.stringify(productList));
 
   productModal.hide();
