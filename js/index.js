@@ -94,7 +94,7 @@ function displayProducts(list) {
                       </div>
                       <div class="col-md-8">
                         <div class="card-body h-100 d-flex flex-column justify-content-between">
-                          <h5 class="card-title">${list[i].name}</h5>
+                          <h5 class="card-title">${list[i].hightlighted ? list[i].hightlighted : list[i].name}</h5>
                           <p class="card-text">
                             ${list[i].desc}
                           </p>
@@ -172,6 +172,7 @@ function productSearch() {
   for(var i = 0; i < productList.length; i++) {
     if(productList[i].name.toLowerCase().includes(keyword)) {
       match.push(productList[i]);
+      productList[i].hightlighted = productList[i].name.toLowerCase().replaceAll(keyword, `<span class="text-danger bg-warning">${keyword}</span>`);
     }
   }
 
