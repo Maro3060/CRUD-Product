@@ -26,6 +26,7 @@
     </nav>
     <!-- end navbar -->
 
+    <!-- start main -->
     <main class="pt-4">
       <div class="container">
         <div class="row d-flex justify-content-between">
@@ -45,42 +46,53 @@
                   oninput="productSearch()"
                 />
               </div>
-              <button class="btn btn-primary">
+              <button
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#filterModal"
+              >
                 <i class="fa-solid fa-filter"></i>
               </button>
             </div>
             <div class="row" id="productsArea">
               <!-- produt card -->
               <!-- <div class="col-12 col-md-6">
-                  <div class="card mb-3 product-card" style="max-width: 540px">
-                    <div class="row g-0">
-                      <div class="col-md-4">
-                        <img
-                          src="images/apple.jpg"
-                          class="img-fluid rounded-start h-100"
-                          alt="Product image"
-                        />
-                      </div>
-                      <div class="col-md-8">
-                        <div class="card-body h-100 d-flex flex-column justify-content-between">
-                          <h5 class="card-title">Product name</h5>
-                          <p class="card-text">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                          </p>
-                          <div class="footer d-flex justify-content-between align-items-center">
-                            <span class="category-padge p-1 rounded-2">
-                              Category
-                            </span>
-                            <div class="actions">
-                              <button class="btn btn-danger"><i class="fa-solid fa-trash"></i></button>
-                              <button class="btn btn-primary"><i class="fa-solid fa-pen"></i></button>
-                            </div>
+                <div class="card mb-3 product-card" style="max-width: 540px">
+                  <div class="row g-0">
+                    <div class="col-md-4">
+                      <img
+                        src="images/Iphone.jpg"
+                        class="img-fluid rounded-start"
+                        alt="Product image"
+                      />
+                    </div>
+                    <div class="col-md-8">
+                      <div class="card-body">
+                        <h5 class="card-title">Product name</h5>
+                        <p class="card-text">
+                          This is a wider card with supporting text below as a
+                          natural lead-in to additional content. This content is
+                          a little bit longer.
+                        </p>
+                        <div
+                          class="footer d-flex justify-content-between align-items-center"
+                        >
+                          <span class="category-padge p-1 rounded-2">
+                            Category
+                          </span>
+                          <div class="actions">
+                            <button class="btn btn-danger">
+                              <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <button class="btn btn-primary">
+                              <i class="fa-solid fa-pen"></i>
+                            </button>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div> -->
+                </div>
               
               <!-- there is no product msg -->
               <!-- <div class="col-12 col-md-12">
@@ -160,6 +172,7 @@
         </div>
       </div>
     </main>
+    <!-- end main -->
 
     <!-- add product Modal start -->
     <div
@@ -258,6 +271,118 @@
       </div>
     </div>
     <!-- add product Modal end -->
+
+    <!-- filter modal start -->
+    <div
+      class="modal fade"
+      id="filterModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">
+              <i class="fa-solid fa-sliders"></i>
+              Filter
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+              onclick="close()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- price Range -->
+            <div class="price-range">
+              <label for="range3" class="form-label fw-medium"
+                >Price Range</label
+              >
+              <input
+                type="range"
+                class="form-range"
+                min="0"
+                max="5"
+                step="0.5"
+                id="range3"
+              />
+              <div class="range d-flex justify-content-between">
+                <span id="min">6000</span>
+                <span id="max">60000</span>
+              </div>
+            </div>
+            <hr />
+
+            <!-- categories -->
+            <div class="filret-product">
+              <h2 class="fs-6">Category</h2>
+              <ul class="nav nav-pills w-75 m-auto">
+                <li class="nav-item">
+                  <button class="nav-link active">All Products</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">TV & Radio</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">Laptops</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">headphones</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">smart Phones</button>
+                </li>
+              </ul>
+            </div>
+            <hr />
+
+            <!-- sort -->
+            <div class="sortions">
+              <h2 class="fs-6">sort</h2>
+              <ul class="nav nav-pills w-75 m-auto">
+                <li class="nav-item">
+                  <button class="nav-link">
+                    <i class="fa-solid fa-arrow-up-a-z"></i>
+                    sort A to Z
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">
+                    <i class="fa-solid fa-arrow-down-z-a"></i>
+                    sort Z to A
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">
+                    <i class="fa-solid fa-arrow-down-9-1"></i>
+                    Highest Price
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link">
+                    <i class="fa-solid fa-arrow-up-1-9"></i>
+                    lowest price
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <hr />
+
+            <!-- reset button -->
+            <div class="end-model d-flex justify-content-end">
+              <button class="btn btn-primary" data-bs-dismiss="modal">
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+                Reset Filter
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- filter modal end -->
 
     <script src="js/all.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>

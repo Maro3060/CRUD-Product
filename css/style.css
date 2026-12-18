@@ -156,3 +156,13 @@ nav {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   border-color: var(--gray-200);
 }
+
+.nav-item {
+  transition: all 0.20s ease-in;
+}
+
+.nav-item button:hover {
+  color: white;
+  background-color: var(--primary-color);
+}
+
