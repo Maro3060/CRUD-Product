@@ -5,7 +5,8 @@ var productPrice = document.getElementById("priceInput");
 var productCategory = document.getElementById("ctaegorySelect");
 var productImg = document.getElementById("imgInput");
 var productDesc = document.getElementById("descInput");
-var addBtn = document.getElementById("addProductBtn")
+var addBtn = document.getElementById("addProductBtn");
+var search = document.getElementById("searchInput");
 var editBtn = document.getElementById("editProductBtn")
 var cnacelBtn = document.getElementById("cancelModal");
 var productList = [];
@@ -38,7 +39,7 @@ function rester() {
                   </div>
                 </div>
               </div>
-  `
+  `;
 }
 
 function addProduct() {
@@ -162,4 +163,37 @@ function updateProduct() {
 
   addBtn.classList.remove("d-none");
   editBtn.classList.add("d-none");
+}
+
+function productSearch() {
+  var keyword = search.value.toLowerCase().trim();
+  var match = [];
+
+  for(var i = 0; i < productList.length; i++) {
+    if(productList[i].name.toLowerCase().includes(keyword)) {
+      match.push(productList[i]);
+    }
+  }
+
+  if(match.length > 0) {
+    displayProducts(match);
+  } else {
+    document.getElementById("productsArea").innerHTML = `
+    <div class="col-12 col-md-12">
+      <div class="empty-msg w-25 m-auto pt-5">
+              <div class="emty-photo">
+                    <img
+                      src="images/empty-box.png"
+                      alt="emty-photo"
+                      class="img-fluid"
+                    />
+                  </div>
+                  <div class="msg-title text-center">
+                    No Products found<br />
+                    <span>Click "+ Add Product" to get started</span>
+                  </div>
+                </div>
+              </div>
+  `;
+  }
 }
