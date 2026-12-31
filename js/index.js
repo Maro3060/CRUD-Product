@@ -96,6 +96,14 @@ function addProduct() {
     clearInputs();
 
     displayProducts(productList);
+
+    Swal.fire({
+      position: "center",
+      icon: "success",
+      title: "New product added",
+      showConfirmButton: false,
+      timer: 1500
+    });
 }
 
 function cancel() {
