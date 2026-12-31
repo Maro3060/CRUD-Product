@@ -31,8 +31,6 @@
       <div class="container">
         <div class="row d-flex justify-content-between">
           <div class="action-side col-12 col-md-8">
-            <h2>All Products</h2>
-            <p>Manage and organize your 1 products</p>
             <div class="search-filter d-flex align-items-center mb-3">
               <div class="search-container w-100 me-2">
                 <div class="search-icon">
@@ -122,8 +120,9 @@
                 </div>
                 <h2 class="fs-5">All Products</h2>
               </div>
-              <div class="categoty-count">0</div>
+              <div class="categoty-count" id="all-counter">0</div>
             </div>
+
             <div
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
             >
@@ -133,8 +132,9 @@
                 </div>
                 <h2 class="fs-5">Laptop</h2>
               </div>
-              <div class="categoty-count">0</div>
+              <div class="categoty-count" id="Laptop-counter">0</div>
             </div>
+
             <div
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
             >
@@ -144,7 +144,7 @@
                 </div>
                 <h2 class="fs-5">TV & Radios</h2>
               </div>
-              <div class="categoty-count">0</div>
+              <div class="categoty-count" id="tv-counter">0</div>
             </div>
             <div
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
@@ -155,7 +155,7 @@
                 </div>
                 <h2 class="fs-5">Headphones</h2>
               </div>
-              <div class="categoty-count">0</div>
+              <div class="categoty-count" id="headphones-counter">0</div>
             </div>
             <div
               class="products-category-box d-flex justify-content-between align-items-center p-4 mb-3"
@@ -166,7 +166,7 @@
                 </div>
                 <h2 class="fs-5">Smart Phones</h2>
               </div>
-              <div class="categoty-count">0</div>
+              <div class="categoty-count" id="mobiles-counter">0</div>
             </div>
           </div>
         </div>
@@ -258,11 +258,21 @@
             >
               Cancel
             </button>
-            <button type="button" class="btn btn-primary w-50" id="addProductBtn" onclick="addProduct()">
+            <button
+              type="button"
+              class="btn btn-primary w-50"
+              id="addProductBtn"
+              onclick="addProduct()"
+            >
               <i class="fa-solid fa-check"></i>
               Add Product
             </button>
-            <button type="button" class="btn btn-warning w-50 d-none" id="editProductBtn" onclick="updateProduct()">
+            <button
+              type="button"
+              class="btn btn-warning w-50 d-none"
+              id="editProductBtn"
+              onclick="updateProduct()"
+            >
               <i class="fa-solid fa-pen-to-square"></i>
               Edit Product
             </button>
@@ -385,6 +395,7 @@
     <!-- filter modal end -->
 
     <script src="js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/index.js"></script>
   </body>

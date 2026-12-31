@@ -10,9 +10,17 @@ var search = document.getElementById("searchInput");
 var editBtn = document.getElementById("editProductBtn")
 var cnacelBtn = document.getElementById("cancelModal");
 var productList = [];
+var laptopList = [];
+var tvList= [];
+var headphonesList = [];
+var mobileList =[];
 
 (function defaultDisplay() {
   productList = JSON.parse(localStorage.getItem("products")) || [];
+  laptopList = JSON.parse(localStorage.getItem("laptops")) || [];
+  tvList = JSON.parse(localStorage.getItem("tvs")) || [];
+  headphonesList = JSON.parse(localStorage.getItem("headphones")) || [];
+  mobileList = JSON.parse(localStorage.getItem("mobiles")) || [];
 
   if(productList.length > 0) {
     productList = JSON.parse(localStorage.getItem("products"));
@@ -23,6 +31,16 @@ var productList = [];
 })();
 
 function rester() {
+  productList = [];
+  laptopList = [];
+  tvList= [];
+  headphonesList = [];
+  mobileList =[];
+  localStorage.setItem("headphones", JSON.stringify(headphonesList));
+  localStorage.setItem("mobiles", JSON.stringify(mobileList));
+  localStorage.setItem("laptops", JSON.stringify(laptopList));
+  localStorage.setItem("tvs", JSON.stringify(tvList)); 
+  
   document.getElementById("productsArea").innerHTML = `
   <div class="col-12 col-md-12">
                 <div class="empty-msg w-25 m-auto pt-5">
@@ -40,6 +58,12 @@ function rester() {
                 </div>
               </div>
   `;
+  
+  document.getElementById("all-counter").innerHTML = 0;
+  document.getElementById("Laptop-counter").innerHTML = 0;
+  document.getElementById("tv-counter").innerHTML = 0;
+  document.getElementById("mobiles-counter").innerHTML = 0;
+  document.getElementById("headphones-counter").innerHTML = 0;
 }
 
 function addProduct() {
@@ -51,9 +75,23 @@ function addProduct() {
         desc: productDesc.value,
     }
 
+    if (product.category == "headphones") {
+      headphonesList.push(product);
+      localStorage.setItem("headphones", JSON.stringify(headphonesList));
+    } else if (product.category == "Smartphones") {
+      mobileList.push(product);
+      localStorage.setItem("mobiles", JSON.stringify(mobileList));
+    } else if (productList.category == "laptops") {
+      laptopList.push(product);
+      localStorage.setItem("laptops", JSON.stringify(laptopList));
+    } else if(product.category == "TV") {
+      tvList.push(product);
+      localStorage.setItem("tvs", JSON.stringify(tvList)); 
+    }
+    
     productList.push(product);
     localStorage.setItem("products", JSON.stringify(productList));
-
+    
     productModal.hide();
     clearInputs();
 
@@ -116,6 +154,12 @@ function displayProducts(list) {
     }
 
     document.getElementById("productsArea").innerHTML = blackBox;
+
+    document.getElementById("all-counter").innerHTML = productList.length;
+    document.getElementById("Laptop-counter").innerHTML = laptopList.length;
+    document.getElementById("tv-counter").innerHTML = tvList.length;
+    document.getElementById("mobiles-counter").innerHTML = mobileList.length;
+    document.getElementById("headphones-counter").innerHTML = headphonesList.length;
 }
 
 function deleteProduct(idx) {
@@ -123,9 +167,9 @@ function deleteProduct(idx) {
   localStorage.setItem("products", JSON.stringify(productList));
   displayProducts(productList);
   
-  console.log(productList.length);
-  if(productList.length <= 0)
+  if(productList.length <= 0) {
     rester()
+  }
 }
 
 var updatedIdx;
@@ -168,13 +212,6 @@ function updateProduct() {
 function productSearch() {
   var keyword = search.value.toLowerCase().trim();
   var match = [];
-
-  for(var i = 0; i < productList.length; i++) {
-    if(productList[i].name.toLowerCase().includes(keyword)) {
-      match.push(productList[i]);
-      productList[i].hightlighted = productList[i].name.toLowerCase().replaceAll(keyword, `<span class="text-danger bg-warning">${keyword}</span>`);
-    }
-  }
 
   if(match.length > 0) {
     displayProducts(match);
